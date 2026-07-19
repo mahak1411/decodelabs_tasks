@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Your Market Watchlist</title>
+  <meta name="description" content="A clean, responsive watchlist interface for tracking the instruments you care about." />
+
+  <!-- Google Fonts: Montserrat (headlines), Open Sans (body), IBM Plex Mono (tabular price data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="Pulse home">
+        <span class="logo-mark" aria-hidden="true">◆</span>
+        <span class="logo-text">Pulse</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#watchlist">Watchlist</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <button class="btn btn-primary">Add Instrument</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Signature element: an ambient market-pulse ticker strip -->
+  <div class="ticker" role="marquee" aria-label="Market movement snapshot">
+    <div class="ticker-track">
+      <span>NIFTY 50 <b class="up">▲ 0.62%</b></span>
+      <span>SENSEX <b class="up">▲ 0.48%</b></span>
+      <span>BANKNIFTY <b class="down">▼ 0.21%</b></span>
+      <span>USD/INR <b class="down">▼ 0.05%</b></span>
+      <span>GOLD <b class="up">▲ 1.10%</b></span>
+      <span>CRUDE OIL <b class="down">▼ 0.87%</b></span>
+      <!-- duplicated for seamless loop -->
+      <span aria-hidden="true">NIFTY 50 <b class="up">▲ 0.62%</b></span>
+      <span aria-hidden="true">SENSEX <b class="up">▲ 0.48%</b></span>
+      <span aria-hidden="true">BANKNIFTY <b class="down">▼ 0.21%</b></span>
+      <span aria-hidden="true">USD/INR <b class="down">▼ 0.05%</b></span>
+      <span aria-hidden="true">GOLD <b class="up">▲ 1.10%</b></span>
+      <span aria-hidden="true">CRUDE OIL <b class="down">▼ 0.87%</b></span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <h1>Watch the market.<br />Not the noise.</h1>
+        <p class="hero-sub">Pulse keeps every instrument you track in one calm, uncluttered view — built to stay clear on a laptop or a lock screen.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Get Started</button>
+          <a class="btn btn-ghost" href="#watchlist">See the watchlist ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+
+      <aside class="sidebar" aria-label="Filters">
+        <h2>Filter</h2>
+        <fieldset class="filter-group">
+          <legend>Sector</legend>
+          <div class="chip-row" id="sectorFilters">
+            <button class="chip is-active" data-sector="all" aria-pressed="true">All</button>
+            <button class="chip" data-sector="equity" aria-pressed="false">Equity</button>
+            <button class="chip" data-sector="commodity" aria-pressed="false">Commodity</button>
+            <button class="chip" data-sector="crypto" aria-pressed="false">Crypto</button>
+            <button class="chip" data-sector="fx" aria-pressed="false">Forex</button>
+          </div>
+        </fieldset>
+
+        <label class="search-label" for="searchInput">Search instruments</label>
+        <input class="search-input" type="search" id="searchInput" placeholder="e.g. RELIANCE, BTC…" autocomplete="off" />
+
+        <p class="sidebar-hint" id="resultCount" aria-live="polite">Showing all instruments</p>
+      </aside>
+
+      <article class="watchlist" id="watchlist" aria-label="Your watchlist">
+        <div class="watchlist-header">
+          <h2>Your Watchlist</h2>
+          <span class="watchlist-count" id="watchlistCount">0 saved</span>
+        </div>
+
+        <p class="api-status" id="apiStatus" aria-live="polite">Connecting to Pulse API…</p>
+
+        <div class="card-grid" id="cardGrid">
+          <!-- Cards injected by script.js -->
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>No instruments match that search. Try a different name or clear the filter.</p>
+      </article>
+
+    </div>
+
+    <section class="section-band" id="insights">
+      <div class="band-inner">
+        <h2>Built for the way traders actually look at a screen</h2>
+        <div class="feature-flex">
+          <div class="feature">
+            <h3>Tabular, not jumbled</h3>
+            <p>Prices are set in a monospaced face so gains and losses line up at a glance — no mental math required.</p>
+          </div>
+          <div class="feature">
+            <h3>Mobile-first by default</h3>
+            <p>The layout starts as a single column and earns extra structure only once the screen has room for it.</p>
+          </div>
+          <div class="feature">
+            <h3>Quiet, warm interface</h3>
+            <p>Muted mocha and grey tones keep long sessions easy on the eyes, with a single trust-blue accent for action.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark" aria-hidden="true">◆</span> Pulse
+        <p>A responsive frontend interface built for DecodeLabs — Full Stack Development, Project 1.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#watchlist">Watchlist</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-meta">Built with semantic HTML5, CSS Grid &amp; Flexbox, and vanilla JavaScript. No frameworks.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

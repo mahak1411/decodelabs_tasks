@@ -1,0 +1,14 @@
+{
+  "name": "pulse-api",
+  "version": "1.0.0",
+  "description": "Backend API for the Pulse watchlist app — DecodeLabs Full Stack Project 2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
